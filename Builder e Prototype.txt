@@ -1,0 +1,62 @@
+Padrão de Projeto: Builder
+O padrão Builder é um padrão de criação que permite a construção de objetos complexos passo a passo. Ele separa o processo de construção de um objeto de sua representação final, de modo que o mesmo processo de construção possa criar diferentes representações.
+
+Contexto
+Imagine que você está desenvolvendo um sistema para uma pizzaria. Uma pizza é um objeto complexo. Ela pode ter diferentes tipos de massa (fina, grossa), molhos (tomate, branco), queijos (mussarela, parmesão) e uma variedade de coberturas (calabresa, frango, azeitona, etc.).
+
+Problema
+Se você usasse um construtor tradicional para criar um objeto Pizza, ele rapidamente se tornaria muito complexo e difícil de gerenciar. Você teria um construtor com uma longa lista de parâmetros, muitos dos quais poderiam ser opcionais.
+
+Com certeza! Abaixo explico os padrões de projeto Builder e Prototype, utilizando a estrutura de Contexto, Problema e Solução, com exemplos para ilustrar cada um.
+
+Padrão de Projeto: Builder
+O padrão Builder é um padrão de criação que permite a construção de objetos complexos passo a passo. Ele separa o processo de construção de um objeto de sua representação final, de modo que o mesmo processo de construção possa criar diferentes representações.
+
+Contexto
+Imagine que você está desenvolvendo um sistema para uma pizzaria. Uma pizza é um objeto complexo. Ela pode ter diferentes tipos de massa (fina, grossa), molhos (tomate, branco), queijos (mussarela, parmesão) e uma variedade de coberturas (calabresa, frango, azeitona, etc.).
+
+Problema
+Se você usasse um construtor tradicional para criar um objeto Pizza, ele rapidamente se tornaria muito complexo e difícil de gerenciar. Você teria um construtor com uma longa lista de parâmetros, muitos dos quais poderiam ser opcionais.
+
+Java
+
+// Um construtor com muitos parâmetros é confuso e propenso a erros
+Pizza pizza = new Pizza("grossa", "tomate", "mussarela", true, false, true, true, false); // O que cada booleano significa?
+Além disso, a ordem dos parâmetros importa, e é fácil cometer erros. Manter o objeto imutável (uma boa prática) seria ainda mais complicado, pois você precisaria garantir que todos os atributos fossem definidos de uma só vez no construtor.
+
+Solução
+O padrão Builder resolve isso separando a construção do objeto em etapas. Você cria uma classe Builder (Construtor) que guia a criação do objeto passo a passo.
+
+Director (Diretor - opcional): Uma classe que sabe a "receita" para construir uma variação específica do objeto. Ele chama os passos de construção no builder.
+
+Builder (Construtor): Uma interface que define todos os passos possíveis para construir o objeto (ex: adicionarMassa(), adicionarMolho(), adicionarCobertura()).
+
+ConcreteBuilder (Construtor Concreto): Implementa a interface Builder e mantém o controle do objeto que está sendo construído. Ele fornece a lógica para cada passo da construção.
+
+Product (Produto): O objeto complexo que está sendo construído (a Pizza).
+
+
+=====================================================================///////////====================================================================
+
+
+
+
+Prototype
+O padrão Prototype é um padrão de criação que permite criar novos objetos copiando um objeto existente, conhecido como "protótipo". Isso evita o custo de criar um objeto do zero, especialmente quando a criação é um processo caro.
+
+Contexto
+Imagine que você está desenvolvendo uma ferramenta de design gráfico onde o usuário pode desenhar e duplicar formas geométricas (círculos, quadrados, etc.). Cada forma tem propriedades como cor, posição (x, y), tamanho e, talvez, uma borda complexa.
+
+Problema
+Se o usuário quiser criar uma cópia exata de uma forma complexa que já está na tela, criar um novo objeto do zero e reconfigurar todas as suas propriedades (cor, posição, tamanho, borda) seria ineficiente. Se o processo de criação envolver leituras de disco, chamadas de rede ou cálculos intensivos, essa ineficiência se torna um grande problema.
+
+Você precisa de uma maneira de criar uma cópia de um objeto existente sem conhecer sua classe exata ou os detalhes de sua criação.
+
+Solução
+O padrão Prototype resolve isso implementando um método clone() (ou copiar()) no objeto que será copiado.
+
+Prototype (Protótipo): Uma interface que declara um método de clonagem.
+
+ConcretePrototype (Protótipo Concreto): Uma classe que implementa a interface Prototype. Ela implementa o método de clonagem para criar uma cópia de si mesma. A cópia pode ser "rasa" (shallow copy, apenas referências são copiadas) ou "profunda" (deep copy, todos os objetos internos também são clonados).
+
+Client (Cliente): O cliente pede a um objeto protótipo para se clonar, em vez de criar um novo objeto com o operador new.
